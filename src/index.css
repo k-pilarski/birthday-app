@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(105vh) translateX(0) rotate(0deg) scale(0.6);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.45;
+  }
+  90% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-10vh) translateX(var(--float-x, 30px)) rotate(var(--float-rotate, 360deg)) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.animate-floating-heart {
+  position: fixed;
+  bottom: -50px;
+  animation: floatHeart var(--float-duration, 15s) linear infinite;
+  animation-delay: var(--float-delay, 0s);
+  left: var(--float-left, 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
